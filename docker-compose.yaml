@@ -1,0 +1,19 @@
+name: gogopher
+services:
+  gogopher:
+    image: dbppgpmdtacr/gogopher:latest
+    container_name: "gogopher"
+    volumes:
+      - gopher-root:/gopher-root
+    environment:
+      - TITLE="Wes C's Gopher Server"
+      - HOSTNAME=localhost
+      - HOST_BIND_IP=0.0.0.0
+      - PORT=70
+      - GOPHER_ROOT=/gopher-root
+      - FIREWALL_CONFIG_FILE=firewall-config.json
+      - REQUEST_TIMEOUT_SECONDS=30
+    ports:
+      - '70:70'
+volumes:
+  gopher-root:
